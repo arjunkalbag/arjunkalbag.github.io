@@ -25,14 +25,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Arjun Kalbag" />
 <meta property="og:description" content="Engineering, projects, and music." />
-<meta property="og:image" content="https://arjunkalbag.xyz/og-card.jpg" />
+<meta property="og:image" content="https://arjunkalbag.xyz/og-horse.png" />
+<meta property="og:image:alt" content="A galloping horse made of dots" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://arjunkalbag.xyz/" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Arjun Kalbag" />
 <meta name="twitter:description" content="Engineering, projects, and music." />
-<meta name="twitter:image" content="https://arjunkalbag.xyz/og-card.jpg" />
+<meta name="twitter:image" content="https://arjunkalbag.xyz/og-horse.png" />
 
 <link rel="preload" href="assets/AlteHaasGroteskBold.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +97,6 @@
     --bar-l: max(var(--bar-x), env(safe-area-inset-left, 0px), calc((100vw - 2000px) / 2));
     --bar-r: max(var(--bar-x), env(safe-area-inset-right, 0px), calc((100vw - 2000px) / 2));
     --bar-pad: max(14px, calc(var(--gl) - var(--bar-l)));
-    --ak: 46px;                          /* the docked monogram: big enough to fill the pill */
     --mh: clamp(32.5px, 4.33vw, 86.6px); /* the name, top left */
   }
   html.dark {
@@ -181,23 +181,19 @@
   .bar-r { right: 0; padding-right: max(0px, calc(var(--bar-pad) - 12px)); gap: 2px; z-index: 3; pointer-events: auto; }
   .home {
     pointer-events: none; height: 44px; padding: 0 10px; display: flex; align-items: center; border-radius: 10px;
-    font-family: var(--font-display); font-weight: 700; font-size: var(--ak); line-height: 1; letter-spacing: -0.01em; color: var(--ink);
   }
-  /* JS nudges it (top) so the caps sit exactly centred in the pill */
-  .home-ak { position: relative; top: -0.08em; opacity: 0; }
   .bar.docked .home { pointer-events: auto; }
-  .bar.docked .home-ak { opacity: 1; }
 
-  /* name ⇄ AK in flight: one fixed copy that moves and scales as a single piece (JS sets its
-     transform). At rest the real text shows instead: the name in the page, the AK in the bar. */
+  /* the name, pinned in the bar's row, and the canvas its dots turn into the small horse on */
   .mark {
-    position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; transform-origin: 0 0;
-    font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; line-height: 1.1;
-    color: var(--ink); visibility: hidden; transition: color .9s var(--ease-in-out);
+    position: fixed; left: 0; top: 0; z-index: 1; pointer-events: none; white-space: pre;
+    font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; line-height: 1.1;
+    color: var(--ink); transition: color .9s var(--ease-in-out);
   }
-  .mark.on { visibility: visible; }
+  .mk-name { display: inline-block; opacity: 0; transform: translateY(0.14em); }
+  html.ready .mk-name { opacity: 1; transform: none; transition: opacity 1.3s var(--ease-soft), transform 1.6s var(--ease-out); }
+  .mini { position: fixed; z-index: 1; pointer-events: none; color: var(--ink); transition: color .9s var(--ease-in-out); }
   html.rm .mark { display: none; }
-  .mk { position: absolute; left: 0; top: 0; white-space: pre; }
 
   .btn {
     height: 40px; min-width: 40px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -259,8 +255,8 @@
   /* ---------- hero ---------- */
   .hero {
     min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
-    /* the name's cap line sits level with the AK's in the bar, so docking is one clean shrink into the corner */
-    padding-top: max(0px, calc(var(--bar-top) + var(--bar-h) / 2 - var(--ak) * 0.357 - var(--mh) * 0.215));   /* half the cap height / cap-line offset of Alte Haas */
+    /* the middle of the name's capitals sits on the bar's centre line, level with the menu */
+    padding-top: max(0px, calc(var(--bar-top) + var(--bar-h) / 2 - var(--mh) * 0.572));   /* .572em = middle of Alte Haas's capitals */
     padding-bottom: clamp(16px, 2.6vh, 28px);
   }
   .mh-wrap { container-type: inline-size; }
@@ -269,9 +265,7 @@
     font-size: var(--mh); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap;
   }
   .mh-t { display: block; }
-  html.js:not(.rm) .masthead.gone { visibility: hidden; }
-  html.js:not(.rm) .mh-t { opacity: 0; transform: translateY(0.14em); }
-  html.ready:not(.rm) .mh-t { opacity: 1; transform: none; transition: opacity 1.3s var(--ease-soft), transform 1.6s var(--ease-out); }
+  html.js:not(.rm) .mh-t { visibility: hidden; }   /* the pinned copy in the bar is the one you see */
 
   /* the horse fills the open space between the name and the tagline (its dots can drift anywhere inside it) */
   .hero-mark { flex: 1 1 auto; position: relative; min-height: clamp(120px, 19svh, 320px); }
@@ -500,7 +494,7 @@
     .wmeta { grid-column: 7 / span 5; }
   }
   @media (max-width: 819px) {
-    :root { --bar-h: 54px; --ak: 37px; }
+    :root { --bar-h: 54px; }
     .tagline { grid-column: 1 / -1; grid-row: 1; max-width: 20ch; }
     .now { grid-column: 1 / -1; grid-row: 2; justify-self: start; justify-items: start; text-align: left; gap: 6px; }
     .facts { grid-row: 3; grid-template-columns: 1fr; gap: var(--space-sm); }
@@ -567,9 +561,10 @@
 
 <header class="bar" id="bar">
   <div class="bar-bg" aria-hidden="true"></div>
-  <div class="mark" id="mark" aria-hidden="true"><span class="mk mk-full">Arjun Kalbag</span><span class="mk mk-ak">AK</span><span class="mk mk-a">A</span></div>
+  <div class="mark" id="mark" aria-hidden="true"><span class="mk-name">ARJUN KALBAG</span></div>
+  <canvas class="mini" id="mini" aria-hidden="true"></canvas>
   <div class="bar-l">
-    <a class="home" href="#top" aria-label="Arjun Kalbag, back to top" tabindex="-1"><span class="home-ak" aria-hidden="true">AK</span></a>
+    <a class="home" href="#top" aria-label="Arjun Kalbag, back to top" tabindex="-1"></a>
   </div>
   <div class="bar-r">
     <button class="btn theme-btn" id="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false">
@@ -903,164 +898,13 @@
     });
   })();
 
-  // name ⇄ AK. The name sits big in the top left. The moment you scroll, it lets go of the
-  // page and shrinks, as one piece, into the AK in the pill bar; back at the very top it
-  // grows out again. The flight is a fixed-length eased move (soft start, long deceleration
-  // that ends cleanly, no spring tail), and the AK scales around the middle of its capitals,
-  // so it arrives centred in the bar and simply stops. Scrolling itself is never touched. At rest the real text shows (the name in the page, the AK in the
-  // bar); the fixed copy only flies in between, so both ends stay pin-sharp.
-  (function () {
-    var mh = document.getElementById('masthead');
-    var bar = document.getElementById('bar');
-    var mark = document.getElementById('mark');
-    var slot = bar && bar.querySelector('.home-ak');
-    if (!mh || !bar || !mark || !slot) return;
-    var full = mark.querySelector('.mk-full'), ak = mark.querySelector('.mk-ak'), solo = mark.querySelector('.mk-a');
-    var tag = document.querySelector('.tagline'), solidAt = 0, solid = false;
-    var DUR = 950;                  // a full flight, ms: half way by ~.33s, 94% by ~.67s, done at .95s
-    var DOCK_AT = 6, HOME_AT = 2;   // px of scroll that send the name into the bar / bring it back
-    var x0 = 0, y0 = 0, tx = 0, ty = 0, s = 1, rmLine = 0, capc = 0.572, FN = 1, FA = 1;
-    // the pill surface only appears once the tagline ("Building projects…") reaches the top
-    function pill(y) {
-      var on = solid ? y > solidAt - 8 : y > solidAt;  // a few px of give so it never flickers
-      if (on !== solid) { solid = on; bar.classList.toggle('solid', on); }
-    }
-    var p = 0, goal = 0, tw = null, raf = 0, ready = false, state = -1, held = Infinity;
-    var rm = root.classList.contains('rm');
-    function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
-    // where the middle of the capitals sits, in em below the top of the text box
-    function capCentre() {
-      try {
-        var c = document.createElement('canvas').getContext('2d'); c.font = '700 100px "Alte Haas Grotesk"';
-        var m = c.measureText('H');
-        if (m.fontBoundingBoxAscent && m.actualBoundingBoxAscent) return (m.fontBoundingBoxAscent - m.actualBoundingBoxAscent / 2) / 100;
-      } catch (e) {}
-      return 0.572;
-    }
-    function sstep(a, b, t) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
-    // cubic-bezier(.45, 0, .2, 1): a gentle departure and a long, soft deceleration that ends on time
-    var ease = (function (x1, y1, x2, y2) {
-      function A(a, b) { return 1 - 3 * b + 3 * a; } function B(a, b) { return 3 * b - 6 * a; }
-      function at(t, a, b) { return ((A(a, b) * t + B(a, b)) * t + 3 * a) * t; }
-      function slope(t, a, b) { return 3 * A(a, b) * t * t + 2 * B(a, b) * t + 3 * a; }
-      return function (x) {
-        if (x <= 0) return 0; if (x >= 1) return 1;
-        var t = x;
-        for (var i = 0; i < 8; i++) { var d = slope(t, x1, x2); if (Math.abs(d) < 1e-6) break; t -= (at(t, x1, x2) - x) / d; }
-        return at(clamp(t, 0, 1), y1, y2);
-      };
-    })(0.45, 0, 0.2, 1);
-    function aim(y, cur) {
-      if (rm) return y > rmLine ? 1 : 0;
-      return y > DOCK_AT ? 1 : y < HOME_AT ? 0 : cur;
-    }
+  // where the big horse's dots melt away as they scroll up to the name's row (only when it passes under the name)
+  var melt = null;
 
-    function measure() {
-      var F = parseFloat(getComputedStyle(mh).fontSize);
-      mark.style.fontSize = F + 'px';
-      var f = parseFloat(getComputedStyle(slot).fontSize), br = bar.getBoundingClientRect();
-      capc = capCentre();
-      slot.style.top = '0px';                // centre the AK's capitals in the pill, to the pixel
-      var sr = slot.getBoundingClientRect();
-      slot.style.top = (br.top + br.height / 2 - capc * f - sr.top).toFixed(2) + 'px';
-      sr = slot.getBoundingClientRect();
-      var sy = window.scrollY, r = mh.getBoundingClientRect();
-      x0 = r.left; y0 = r.top + sy;          // the name, in page coordinates
-      tx = sr.left; ty = sr.top;             // the AK slot in the bar (fixed)
-      FN = F; FA = f; s = f / F;
-      rmLine = Math.max(DOCK_AT, y0 + 0.9 * F - br.bottom); // reduced motion: swap once the name has slid under the bar
-      // the pill arrives just before the tagline slides under the bar (layout offsets ignore the hero's entrance transform)
-      for (var el = tag, top = 0; el; el = el.offsetParent) top += el.offsetTop;
-      solidAt = tag ? Math.max(DOCK_AT, top - br.bottom - 28) : DOCK_AT;
-      pill(sy);
-      if (!ready) {
-        ready = true; goal = p = aim(sy, 0);
-        if (root.classList.contains('splash-skip')) requestAnimationFrame(reveal);
-      }
-      state = -1; render();
-    }
-
-    function render() {
-      var e = clamp(p, 0, 1);
-      var st = p === goal ? goal : 2;        // 0 = in the page, 1 = in the bar, 2 = in flight
-      if (st !== state) {
-        state = st;
-        if (st !== 2) held = Infinity;
-        mh.classList.toggle('gone', st !== 0);
-        bar.classList.toggle('docked', st === 1);
-        mark.classList.toggle('on', st === 2);
-      }
-      if (st !== 2) return;
-      // the page spot it left from: held where it let go, but it follows the page back down
-      var py = y0 - Math.min(held, window.scrollY);
-      var k = Math.exp(Math.log(s) * e);     // scale in log space, so the shrink reads evenly
-      // the middle of the capitals (at the A's left edge) travels in a straight line and the
-      // letters scale around it, so the AK settles centred instead of drifting into place
-      var a0 = py + capc * FN, a1 = ty + capc * FA;
-      var x = x0 + (tx - x0) * e, y = a0 + (a1 - a0) * e - capc * FN * k;
-      mark.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(4) + ')';
-      // the rest of the name dissolves while the K appears beside the A (the A never fades)
-      var of = 1 - sstep(0.02, 0.5, e), ok = sstep(0.36, 0.86, e);
-      full.style.opacity = of.toFixed(3);
-      ak.style.opacity = ok.toFixed(3);
-      solo.style.opacity = of > 0.999 || ok > 0.999 ? '0' : '1';
-    }
-
-    function tick(t) {
-      var k = tw ? clamp((t - tw.t0) / tw.d, 0, 1) : 1;
-      if (tw) p = tw.from + (tw.to - tw.from) * ease(k);
-      if (k >= 1) { p = goal; tw = null; }
-      render();
-      raf = tw ? requestAnimationFrame(tick) : 0;
-    }
-
-    function onScroll() {
-      if (!ready) return;
-      var y = window.scrollY, g = aim(y, goal);
-      pill(y);
-      if (g === goal) return;
-      if (g === 1) held = y;                 // let go of the page exactly where it is now
-      goal = g;
-      if (rm) { p = g; tw = null; render(); return; }
-      // a part-way flight that turns around takes proportionally less time
-      tw = { from: p, to: g, t0: performance.now(), d: Math.max(420, DUR * Math.pow(Math.abs(g - p), 0.6)) };
-      render();
-      if (!raf) raf = requestAnimationFrame(tick);
-    }
-
-    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var onMq = function () { rm = mq.matches; root.classList.toggle('rm', rm); ready = false; measure(); };
-    if (mq.addEventListener) mq.addEventListener('change', onMq);
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () { requestAnimationFrame(measure); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure); else measure();
-    window.addEventListener('load', measure);
-    if (rm && root.classList.contains('splash-skip')) reveal();
-
-    // the AK goes back to the top (the name grows out of the bar on arrival)
-    bar.querySelector('.home').addEventListener('click', function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
-    });
-  })();
-
-  // dot-matrix horse. It runs in place (the torso never travels), builds itself the way the
-  // reference does (one dot, a line, then the horse), and its dots part around the cursor on
-  // springs and settle back. Torso, neck, head and mane are a traced silhouette; legs and tail
-  // are a skeleton that walks, trots, canters or gallops. Scrolling over the horse sets its pace
-  // (down = faster, up = slower), always between a walk and a gallop. Each grid cell is a dot
-  // whose size eases toward "on" or "off", so legs sweep through the grid without flicker.
-  (function () {
-    var cv = document.getElementById('horse');
-    if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d');
-    var COLS = 87, ROWS = 61, CELL = 9.2, OXP = 48, OYP = 34, N = COLS * ROWS;   // a cell is 9.2 px of the silhouette's own space
-    var CX = 49.8, CY = 28.7;                  // where the build starts (the middle of the body)
-    var REACH = 10, KS = 190, KD = 2 * 0.9 * Math.sqrt(190);      // cursor reach (cells), spring stiffness + damping (quick, no wobble)
-
+  // the horse itself (silhouette, legs, gaits), shared by the big one in the hero and the small one in the bar
     var Horse = (function () {
       var root = {};
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   var DEG = Math.PI / 180, TAU = Math.PI * 2;
   function sstep(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
 
@@ -1127,8 +971,8 @@
   function gaitT(g) { return at(G.T, g); }
 
   // pose(ph, g) -> capsules [ax, ay, bx, by, ra, rb]... for legs and tail, plus rock + neck warp parameters
-  function pose(ph, g, cell) {
-    var S = [], minr = 0.72 * cell, c = Math.cos, s = Math.sin, w = TAU * ph;
+  function pose(ph, g, cell, mr) {
+    var S = [], minr = mr || 0.72 * cell, c = Math.cos, s = Math.sin, w = TAU * ph;
     function cap(ax, ay, bx, by, ra, rb) { S.push(ax, ay, bx, by, Math.max(minr, ra), Math.max(minr, rb)); }
 
     // tail: hangs in a walk, streams back in a gallop; ripples along its length
@@ -1188,8 +1032,8 @@
     var a = sstep(0.12, 0.6, t), low = sstep(60, 100, sdist) * (1 - sstep(0.52, 0.66, t));   // the whole head (t > .66) turns as one rigid piece
     return a * (1 - low);
   }
-  function raster(ph, g, cols, rows, cell, oxp, oyp, out) {
-    var P = pose(ph, g, cell), S = P.S, n = S.length / 6, i;
+  function raster(ph, g, cols, rows, cell, oxp, oyp, out, mr) {
+    var P = pose(ph, g, cell, mr), S = P.S, n = S.length / 6, i;
     var cr = Math.cos(P.rock), sr = Math.sin(P.rock);
     // rock the capsules about the middle of the body
     var R = new Float32Array(S.length);
@@ -1241,6 +1085,221 @@
       root.Horse = { raster: raster, gaitT: gaitT };
       return root.Horse;
     })();
+
+  // name -> horse. The name sits pinned in the bar's row. As you scroll, its letters turn into
+  // dots and the dots flow into a small running horse in the corner; by the time you have passed
+  // the big horse, the small one is complete (and it all plays back the same way going up).
+  // Every dot has a fixed home in the horse, matched left to right (A to the tail, G to the head),
+  // so nothing crosses or jumps. The legs and tail grow in already running. The horse runs at a
+  // steady pace, and faster the faster you scroll, in either direction; it never runs backwards.
+  (function () {
+    var mh = document.getElementById('masthead'), bar = document.getElementById('bar');
+    var mark = document.getElementById('mark'), cv = document.getElementById('mini');
+    if (!mh || !bar || !mark || !cv || !cv.getContext) return;
+    var word = mark.querySelector('.mk-name'), home = bar.querySelector('.home'), ctx = cv.getContext('2d');
+    var tag = document.querySelector('.tagline'), big = document.getElementById('horse');
+    var P = 2;                               // dot pitch of the small horse, css px (whole pixels stay crisp)
+    var SPAN = 540, OXP = 44, INKX = 12, MIDY = 255.5;   // model units: grid height, left margin, mean left ink edge, middle of the run
+    var IDLE_G = 2, IDLE_RATE = 1.12, FAST_RATE = 2.35;  // gait and strides per second: at rest, and at full scroll speed
+    var ROWS = 0, COLS = 0, CELL = 0, N = 0, fine = null, cov = null, core = null, grow = null;
+    var dots = null, nd = 0, box = { x: 0, y: 0, w: 0, h: 0 }, hx = 0, hy = 0, dpr = 1;
+    var R = 300, solidAt = 0, solid = false, rmLine = 0;
+    var p = 0, q = 0, ph = 0, vel = 0, lastY = 0, last = 0, raf = 0, ready = false, paused = false, col = '';
+    var rm = root.classList.contains('rm');
+    function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
+    function sstep(a, b, t) { t = clamp((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+    function glide(t) { t = clamp(t, 0, 1); return t * t * t * (t * (6 * t - 15) + 10); }   // zero speed and zero jerk at both ends
+    // the pill surface only appears once the tagline ("Building projects…") reaches the top
+    function pill(y) {
+      var on = solid ? y > solidAt - 8 : y > solidAt;
+      if (on !== solid) { solid = on; bar.classList.toggle('solid', on); }
+    }
+    function pageTop(el) { for (var t = 0; el; el = el.offsetParent) t += el.offsetTop; return t; }
+
+    // how much of each cell the running horse covers right now (2x2 samples, so tiny legs move smoothly)
+    function pose(phase, g, out) {
+      Horse.raster(phase, g, COLS * 2, ROWS * 2, CELL / 2, OXP, SPAN / 2 - MIDY, fine, CELL * 0.62);
+      for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) {
+        var a = (y * 2) * COLS * 2 + x * 2, b = a + COLS * 2;
+        out[y * COLS + x] = (fine[a] + fine[a + 1] + fine[b] + fine[b + 1]) / 4;
+      }
+    }
+
+    function buildHorse(barH) {
+      ROWS = Math.round(barH * 0.8 / P); CELL = SPAN / ROWS; COLS = Math.ceil((OXP + 760) / CELL); N = COLS * ROWS;
+      fine = new Uint8Array(N * 4); cov = new Float32Array(N); core = new Uint8Array(N); grow = new Float32Array(N);
+      // the body: cells that are always covered while it runs. Everything else (legs, tail, edges) grows in around it.
+      var low = new Float32Array(N).fill(1), t = new Float32Array(N), i, k;
+      for (i = 0; i < 24; i++) { pose(i / 24, i % 2 ? 3 : IDLE_G, t); for (k = 0; k < N; k++) if (t[k] < low[k]) low[k] = t[k]; }
+      for (k = 0; k < N; k++) core[k] = low[k] > 0.7 ? 1 : 0;
+      for (k = 0; k < N; k++) {              // distance to the body, so limbs extend outward from it
+        var x = k % COLS, y = (k / COLS) | 0, best = 1e9;
+        for (i = 0; i < N; i++) if (core[i]) { var dx = i % COLS - x, dy = ((i / COLS) | 0) - y, d = dx * dx + dy * dy; if (d < best) best = d; }
+        grow[k] = clamp(Math.sqrt(best) / (ROWS * 0.45), 0, 1);
+      }
+    }
+
+    // sample the real letters into dots, and give each one its home in the horse
+    function buildDots(F) {
+      var S = 3, pad = 4, wr = word.getBoundingClientRect(), node = word.firstChild, text = node.nodeValue;
+      var probe = document.createElement('i'); probe.style.cssText = 'display:inline-block;width:0;height:0'; word.appendChild(probe);
+      var drift = wr.top - mark.getBoundingClientRect().top;     // the entrance slides the word a little; measure where it will rest
+      var base = probe.getBoundingClientRect().bottom - drift; word.removeChild(probe);
+      var ox = wr.left - pad, oy = base - F, w = Math.ceil(wr.width + pad * 2), h = Math.ceil(F * 1.3);
+      var oc = document.createElement('canvas'); oc.width = w * S; oc.height = h * S;
+      var o = oc.getContext('2d', { willReadFrequently: true }); o.scale(S, S);
+      o.font = '700 ' + F + 'px "Alte Haas Grotesk"'; o.textBaseline = 'alphabetic';
+      var rg = document.createRange();
+      for (var i = 0; i < text.length; i++) { if (text[i] === ' ') continue; rg.setStart(node, i); rg.setEnd(node, i + 1); o.fillText(text[i], rg.getBoundingClientRect().left - ox, base - oy); }
+      var im = o.getImageData(0, 0, oc.width, oc.height).data;
+      function ink(x, y) { x = Math.round(x * S); y = Math.round(y * S); return x >= 0 && y >= 0 && x < oc.width && y < oc.height && im[(y * oc.width + x) * 4 + 3] > 127; }
+      var pn = F * 0.052, list = [];
+      for (var y = pn / 2; y < h; y += pn) for (var x = pn / 2; x < w; x += pn) {
+        if (!ink(x, y)) continue;
+        var r = pn * 0.76, lim = 0.3;         // as big as fits inside the stroke, so the dots start hidden behind the letters
+        for (; lim < r; lim += 0.25) { var out = false; for (var a = 0; a < 12; a++) if (!ink(x + Math.cos(a * 0.5236) * lim, y + Math.sin(a * 0.5236) * lim)) { out = true; break; } if (out) break; }
+        list.push([x + ox, y + oy, Math.min(r, lim)]);
+      }
+      list.sort(function (a, b) { return a[0] - b[0]; });
+      var colsOf = [], total = 0;
+      for (x = 0; x < COLS; x++) { var c = []; for (y = 0; y < ROWS; y++) if (core[y * COLS + x]) c.push(y * COLS + x); colsOf.push(c); total += c.length; }
+      nd = list.length; dots = { sx: new Float32Array(nd), sy: new Float32Array(nd), sr: new Float32Array(nd), to: new Int32Array(nd), t0: new Float32Array(nd), bow: new Float32Array(nd), pn: pn };
+      var at = 0, acc = 0, x0 = list.length ? list[0][0] : 0, xw = list.length ? list[nd - 1][0] - x0 : 1;
+      for (x = 0; x < COLS; x++) {
+        c = colsOf[x]; if (!c.length) continue;
+        acc += c.length;
+        var end = Math.round(acc / total * nd), part = list.slice(at, end).sort(function (a, b) { return a[1] - b[1]; });
+        for (i = 0; i < part.length; i++) {
+          var d = part[i], j = at + i, u = (d[0] - x0) / xw;
+          dots.sx[j] = d[0]; dots.sy[j] = d[1]; dots.sr[j] = d[2]; dots.to[j] = c[Math.min(c.length - 1, Math.floor(i / part.length * c.length))];
+          dots.t0[j] = 0.09 + 0.24 * (1 - u);                        // the far end leaves first; everyone arrives together
+          dots.bow[j] = Math.sin(u * 7.5);                           // a shallow travelling wave: neighbours always move alike
+        }
+        at = end;
+      }
+    }
+
+    // scroll positions the change is tied to (cheap: safe to redo at any time)
+    var ends = [0, 0], seenW = 0, seenD = 0;
+    function marks(right, bottom) {
+      ends = [right, bottom];
+      var br = bar.getBoundingClientRect();
+      solidAt = tag ? Math.max(6, pageTop(tag) - br.bottom - 28) : 6;
+      R = solidAt * 0.86;                    // done by the time you have passed the big horse
+      if (big) {                             // on narrow screens the big horse passes right under the name: let its dots melt before they touch
+        var b = big.getBoundingClientRect(), bp = clamp(Math.min(b.width * 0.97 / 87, b.height * 0.95 / 61), 2.4, 9.5);
+        var under = right > b.left + (b.width - 87 * bp) / 2 + 4 * bp - 16, edge = Math.max(bottom, br.bottom - 8);
+        melt = under && !rm ? { gone: edge, full: edge + 40 } : null;
+      }
+    }
+
+    function measure() {
+      seenW = window.innerWidth; seenD = window.devicePixelRatio;
+      var F = parseFloat(getComputedStyle(mh).fontSize), sy = window.scrollY, r = mh.getBoundingClientRect(), br = bar.getBoundingClientRect();
+      var nx = r.left, ny = r.top + sy;
+      mark.style.fontSize = F + 'px'; mark.style.transform = 'translate(' + nx + 'px,' + ny + 'px)';
+      buildHorse(br.height);
+      dpr = Math.min(3, window.devicePixelRatio || 1);
+      function snap(v) { return Math.round(v * dpr) / dpr; }
+      hx = snap(nx - (OXP + INKX) / CELL * P); hy = snap(br.top + br.height / 2 - ROWS * P / 2);   // the run is centred on the bar
+      if (!rm) buildDots(F);
+      var wr = word.getBoundingClientRect(), bottom = mark.getBoundingClientRect().bottom, right = Math.max(wr.right, hx + COLS * P);
+      box.x = Math.floor(Math.min(nx, hx)) - 8; box.y = 0; box.w = Math.ceil(right - box.x) + 12; box.h = Math.ceil(Math.max(bottom, br.bottom)) + 12;
+      cv.style.left = box.x + 'px'; cv.style.top = '0px'; cv.style.width = box.w + 'px'; cv.style.height = box.h + 'px';
+      cv.width = Math.round(box.w * dpr); cv.height = Math.round(box.h * dpr);
+      home.style.width = Math.round(730 / CELL * P) + 20 + 'px';
+
+      rmLine = Math.max(6, ny + 0.9 * F - br.bottom);
+      marks(wr.right, bottom);
+      pill(sy); lastY = sy;
+      if (!ready) { ready = true; p = q = aim(sy); if (root.classList.contains('splash-skip')) requestAnimationFrame(reveal); }
+      col = ''; draw(); kick();
+    }
+    function aim(y) { return rm ? (y > rmLine ? 1 : 0) : clamp(y / R, 0, 1); }
+
+    function draw() {
+      // the letters fade off the top of their own dots, before any dot moves
+      var tx = rm ? 0 : 1 - sstep(0.015, 0.075, p);
+      mark.style.opacity = tx.toFixed(3); mark.style.visibility = tx > 0.002 ? 'visible' : 'hidden';
+      bar.classList.toggle('docked', p > 0.9);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, box.w, box.h);
+      if (p <= 0) return;
+      var c = getComputedStyle(cv).color; if (c !== col) { ctx.fillStyle = col = c; }
+      ctx.translate(-box.x, 0); ctx.beginPath();
+      var rr = P * 0.52, k, x, y, r;
+      if (p < 1 && !rm) {
+        // letters loosen into separate dots, then flow home
+        var loose = sstep(0.05, 0.24, p), rl = dots.pn * 0.42;
+        for (var i = 0; i < nd; i++) {
+          k = dots.to[i];
+          var t = glide((p - dots.t0[i]) / (0.93 - dots.t0[i]));
+          var hxk = hx + (k % COLS + 0.5) * P, hyk = hy + (((k / COLS) | 0) + 0.5) * P;
+          x = dots.sx[i] + (hxk - dots.sx[i]) * t;
+          y = dots.sy[i] + (hyk - dots.sy[i]) * t + Math.sin(Math.PI * t) * dots.bow[i] * 4;
+          r = dots.sr[i] + (Math.min(rl, dots.sr[i]) - dots.sr[i]) * loose;
+          r += (rr * Math.sqrt(cov[k]) - r) * sstep(0.35, 1, t);
+          ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+        }
+      }
+      if (p > 0.7 || rm) for (k = 0; k < N; k++) {
+        if (cov[k] <= 0 || (core[k] && p < 1)) continue;             // the body is made of the arriving dots until they are all home
+        var s = p >= 1 ? 1 : sstep(0, 1, (p - 0.72 - 0.12 * grow[k]) / 0.15);
+        r = rr * Math.sqrt(cov[k]) * s; if (r < 0.05) continue;
+        x = hx + (k % COLS + 0.5) * P; y = hy + (((k / COLS) | 0) + 0.5) * P;
+        ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
+      }
+      ctx.fill();
+    }
+
+    function frame(ts) {
+      raf = 0;
+      var real = last ? Math.max(1, ts - last) / 1000 : 1 / 60, dt = Math.min(0.05, real), y = window.scrollY; last = ts;
+      // two gentle followers in a row: starts and stops are soft, and jerky wheel steps are ironed out
+      var a = aim(y), f = 1 - Math.exp(-dt / 0.085);
+      if (rm) p = q = a; else { q += (a - q) * f; p += (q - p) * f; if (Math.abs(a - p) < 0.0006 && Math.abs(a - q) < 0.0006) p = q = a; }
+      // scroll speed (either direction) only ever adds pace; it builds quickly and eases off slowly
+      var v = Math.min(6000, Math.abs(y - lastY) / real); lastY = y;
+      vel += (v - vel) * (1 - Math.exp(-dt / (v > vel ? 0.14 : 0.5)));
+      var boost = 1 - Math.exp(-vel / 1500);
+      if (!paused && !rm) ph = (ph + dt * (IDLE_RATE + (FAST_RATE - IDLE_RATE) * boost)) % 1;
+      if (p > 0) pose(rm ? 0.3 : ph, rm ? IDLE_G : IDLE_G + boost, cov);
+      draw();
+      if (!rm && (p > 0 || a > 0) && !(paused && p === a && vel < 1)) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    function kick() { if (!raf && ready) { last = 0; lastY = window.scrollY; raf = requestAnimationFrame(frame); } }
+
+    window.addEventListener('scroll', function () { if (!ready) return; pill(window.scrollY); kick(); }, { passive: true });
+    window.addEventListener('akmotion', function (e) { paused = !!(e.detail && e.detail.paused); kick(); });
+    new MutationObserver(function () { if (p > 0) kick(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq.addEventListener) mq.addEventListener('change', function () { rm = mq.matches; root.classList.toggle('rm', rm); ready = false; measure(); });
+    var rz = 0; window.addEventListener('resize', function () {
+      cancelAnimationFrame(rz);
+      // a phone's address bar sliding away only changes the height: never rebuild the dots mid-scroll for that
+      rz = requestAnimationFrame(function () { if (ready && window.innerWidth === seenW && window.devicePixelRatio === seenD) marks(ends[0], ends[1]); else measure(); });
+    });
+    if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Alte Haas Grotesk"').then(measure, measure); else measure();
+    window.addEventListener('load', measure);
+    if (rm && root.classList.contains('splash-skip')) reveal();
+
+    // the horse goes back to the top (and turns into the name on the way)
+    home.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' }); });
+  })();
+
+  // dot-matrix horse. It runs in place (the torso never travels), builds itself the way the
+  // reference does (one dot, a line, then the horse), and its dots part around the cursor on
+  // springs and settle back. Torso, neck, head and mane are a traced silhouette; legs and tail
+  // are a skeleton that walks, trots, canters or gallops. Scrolling over the horse sets its pace
+  // (down = faster, up = slower), always between a walk and a gallop. Each grid cell is a dot
+  // whose size eases toward "on" or "off", so legs sweep through the grid without flicker.
+  (function () {
+    var cv = document.getElementById('horse');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var COLS = 87, ROWS = 61, CELL = 9.2, OXP = 48, OYP = 34, N = COLS * ROWS;   // a cell is 9.2 px of the silhouette's own space
+    var CX = 49.8, CY = 28.7;                  // where the build starts (the middle of the body)
+    var REACH = 10, KS = 190, KD = 2 * 0.9 * Math.sqrt(190);      // cursor reach (cells), spring stiffness + damping (quick, no wobble)
+
 
 
     var on = new Uint8Array(N), sz = new Float32Array(N), jit = new Float32Array(N);
@@ -1338,7 +1397,7 @@
       ctx.clearRect(0, 0, W, H);
       var col = getComputedStyle(cv).color;
       if (col !== lastCol) { ctx.fillStyle = col; lastCol = col; }
-      var rMax = pitch * 0.42;
+      var rMax = pitch * 0.42, topY = melt ? cv.getBoundingClientRect().top : 0;
       ctx.beginPath();
       // the seed: a single dot that grows, then shrinks to the size of one grid dot as the line leaves it
       if (!rm && tm >= 0 && tm < 0.5) {
@@ -1352,6 +1411,7 @@
           if (s0 < 0.01) continue;
           var r = rMax * smooth(s0 > 1 ? 1 : s0);
           var x = gx0 + (gx + 0.5 + dx[k]) * pitch, y = gy0 + (gy + 0.5 + dy[k]) * pitch;
+          if (melt && topY + y < melt.full) { r *= smooth(clamp((topY + y - melt.gone) / (melt.full - melt.gone), 0, 1)); if (r < 0.05) continue; }
           ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 6.2832);
         }
       }
@@ -1420,6 +1480,7 @@
       kick();
     }, { passive: true });
     window.addEventListener('akmotion', function (e) { paused = !!(e.detail && e.detail.paused); kick(); });
+    window.addEventListener('scroll', function () { if (melt && visible && !rm) kick(); }, { passive: true });
 
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else window.addEventListener('resize', size);
     if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) kick(); }).observe(cv);
