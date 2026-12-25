@@ -374,7 +374,12 @@
   }
   .abox .arr { width: 16px; height: 16px; }
 
-  /* more */
+  /* games */
+  .games { grid-column: 4 / -1; display: grid; gap: var(--space-xl); }
+  .games-lead { font-size: var(--text-lg); color: var(--ink-2); line-height: 1.45; text-wrap: pretty; }
+  .games .items { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-lg) var(--col-gap); }
+
+  /* sites */
   .groups { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-2xl) var(--col-gap); }
   .group { display: grid; align-content: start; gap: var(--space-lg); }
   .gl { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem); letter-spacing: -0.035em; line-height: 1; }
@@ -489,7 +494,7 @@
     .facts { grid-column: 1 / -1; }
     .sec > .label { grid-column: 1 / -1; padding-top: 0; }
     .statement { grid-column: 1 / -1; }
-    .groups { grid-column: 1 / -1; }
+    .groups, .games { grid-column: 1 / -1; }
     .wt { grid-column: 2 / span 5; }
     .wmeta { grid-column: 7 / span 5; }
   }
@@ -586,8 +591,8 @@
     <nav class="menu" id="menu" aria-label="Pages" inert>
       <ul class="mlist">
         <li style="--i:0"><a class="mlink" href="/music/"><span class="mn">01</span><span class="mt">Music</span><span class="md">Original productions</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
-        <li style="--i:1"><a class="mlink" href="/projects/"><span class="mn">02</span><span class="mt">Projects</span><span class="md">Everything I’ve built, as a gallery</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
-        <li style="--i:2"><a class="mlink" href="/photography.html"><span class="mn">03</span><span class="mt">Photography</span><span class="md">Shot on 35mm film</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
+        <li style="--i:1"><a class="mlink" href="/photography.html"><span class="mn">02</span><span class="mt">Photography</span><span class="md">Shot on 35mm film</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
+        <li style="--i:2"><a class="mlink" href="/projects/"><span class="mn">03</span><span class="mt">Projects</span><span class="md">Everything I’ve built, as a gallery (outdated)</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></li>
       </ul>
       <div class="mfoot">
         <a href="https://linkedin.com/in/arjun-kalbag/" target="_blank" rel="noopener">LinkedIn</a>
@@ -737,12 +742,34 @@
     </ol>
   </section>
 
-  <!-- More: sites + hardware -->
-  <section class="sec page" id="more" aria-labelledby="more-h">
-    <h2 class="label r" id="more-h">More</h2>
+  <!-- Games -->
+  <section class="sec page" id="games" aria-labelledby="games-h">
+    <h2 class="label r" id="games-h">Games I’ve made</h2>
+    <div class="games">
+      <p class="games-lead r">Experimenting with game development in my free time.</p>
+      <ul class="items">
+        <li class="item r" style="--i:1">
+          <h3><a class="it" href="https://arjuns-adventure.vercel.app/" target="_blank" rel="noopener"><span class="itt">Arjun’s Adventure</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></h3>
+          <p class="idesc">A pixel-art adventure through seven New York City neighborhoods, where you collect lost keepsakes and find me hiding in the crowd.</p>
+        </li>
+        <li class="item r" style="--i:2">
+          <h3><a class="it" href="https://openwashu.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></h3>
+          <p class="idesc">A 3D game set on a full-scale reconstruction of WashU’s Danforth Campus, built from public map data.</p>
+        </li>
+        <li class="item r" style="--i:3">
+          <h3><a class="it" href="https://openwashu-pixel.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU Pixel</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a></h3>
+          <p class="idesc">The whole campus again in pixel art, with buildings to explore and a mystery about the Brookings clock.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Sites: other sites + hardware -->
+  <section class="sec page" id="sites" aria-labelledby="sites-h">
+    <h2 class="label r" id="sites-h">Sites</h2>
     <div class="groups">
       <div class="group">
-        <h3 class="gl r">Sites</h3>
+        <h3 class="gl r">Other sites</h3>
         <ul class="items">
           <li class="item r" style="--i:1">
             <a class="it" href="https://usepitstop.netlify.app/" target="_blank" rel="noopener"><span class="itt">Pitstop</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
@@ -767,7 +794,7 @@
           <li class="item r" style="--i:1">
             <span class="it"><span>16-Bit CPU Architecture</span></span>
             <p class="itag">Computer Engineering</p>
-            <p class="idesc">A two-year independent study building a 16-bit CPU from scratch. Under active development.</p>
+            <p class="idesc">A two-year independent study building a 16-bit CPU from scratch.</p>
           </li>
           <li class="item r" style="--i:2">
             <a class="it" href="https://github.com/arjunkalbag/DIRECT" target="_blank" rel="noopener"><span class="itt">IoT Digital Record Player</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
@@ -784,8 +811,8 @@
     <div class="sec-head r"><h2 class="label" id="pages-h">Pages</h2><span class="count">03</span></div>
     <ul class="plist">
       <li class="r" style="--i:0"><a class="prow" href="/music/"><span class="pn">01</span><span class="pt"><span class="ptt">Music</span></span><span class="pd">Original productions</span><span class="abox" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></span></a></li>
-      <li class="r" style="--i:1"><a class="prow" href="/projects/"><span class="pn">02</span><span class="pt"><span class="ptt">Projects</span></span><span class="pd">Everything I’ve built, as a gallery</span><span class="abox" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></span></a></li>
-      <li class="r" style="--i:2"><a class="prow" href="/photography.html"><span class="pn">03</span><span class="pt"><span class="ptt">Photography</span></span><span class="pd">Shot on 35mm film</span><span class="abox" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></span></a></li>
+      <li class="r" style="--i:1"><a class="prow" href="/photography.html"><span class="pn">02</span><span class="pt"><span class="ptt">Photography</span></span><span class="pd">Shot on 35mm film</span><span class="abox" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></span></a></li>
+      <li class="r" style="--i:2"><a class="prow" href="/projects/"><span class="pn">03</span><span class="pt"><span class="ptt">Projects</span></span><span class="pd">Everything I’ve built, as a gallery (outdated)</span><span class="abox" aria-hidden="true"><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></span></a></li>
     </ul>
   </section>
 
