@@ -375,11 +375,22 @@
   .abox .arr { width: 16px; height: 16px; }
 
   /* sites */
-  .groups { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-2xl) var(--col-gap); }
+  .groups { grid-column: 4 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl) clamp(36px, 4.6vw, 88px); }
   .group { display: grid; align-content: start; gap: var(--space-lg); }
   .gl { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.5rem, 1.15rem + 1vw, 2rem); letter-spacing: -0.035em; line-height: 1; }
   .gnote { margin-top: calc(-1 * var(--space-sm)); font-size: 0.9375rem; color: var(--ink-3); line-height: 1.5; text-wrap: pretty; }
-  .items { list-style: none; display: grid; gap: var(--space-lg); }
+  .items { list-style: none; display: grid; align-content: start; gap: var(--space-xl); }
+  /* side by side: heading, note and list share rows, so every column's first item lines up */
+  @media (min-width: 640px) {
+    .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .group { grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-lg); }
+    .group .items { grid-row: 3; }
+  }
+  @media (min-width: 820px) { .groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* smaller laptops: keep every title on one line now the columns sit further apart */
+  @media (min-width: 820px) and (max-width: 1399px) { .groups .it { font-size: 1.25rem; } }
+  @media (min-width: 820px) and (max-width: 959px) { .groups { column-gap: 24px; } .groups .it { font-size: 1.125rem; } }
+  @media (max-width: 1269px) { #sites > .label, .groups { grid-column: 1 / -1; } }
   .item { transition: opacity var(--dur-hover) var(--ease-soft); }
   .it { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
   .it .arr { width: 14px; height: 14px; color: var(--ink-3); transition: color var(--dur-hover) var(--ease-soft); }
@@ -738,31 +749,10 @@
     </ol>
   </section>
 
-  <!-- Sites: games + other sites + hardware -->
+  <!-- Sites: other sites + games + hardware -->
   <section class="sec page" id="sites" aria-labelledby="sites-h">
     <h2 class="label r" id="sites-h">Sites</h2>
     <div class="groups">
-      <div class="group">
-        <h3 class="gl r">Games I’ve made</h3>
-        <p class="gnote r">Experimenting with game development in my free time.</p>
-        <ul class="items">
-          <li class="item r" style="--i:1">
-            <a class="it" href="https://arjuns-adventure.vercel.app/" target="_blank" rel="noopener"><span class="itt">Arjun’s Adventure</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
-            <p class="itag">WebGL2 · Pixel Art</p>
-            <p class="idesc">A pixel-art game set across seven New York City districts, with a custom WebGL2 deferred renderer, A* pathfinding, and audio synthesized in the browser.</p>
-          </li>
-          <li class="item r" style="--i:2">
-            <a class="it" href="https://openwashu.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
-            <p class="itag">Three.js · Geospatial</p>
-            <p class="idesc">A 3D game on a 1:1 reconstruction of WashU’s Danforth Campus, generated from lidar and GIS data, with Jolt physics and navmesh pathfinding.</p>
-          </li>
-          <li class="item r" style="--i:3">
-            <a class="it" href="https://openwashu-pixel.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU Pixel</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
-            <p class="itag">Three.js · GLSL</p>
-            <p class="idesc">An isometric version of OpenWashU that runs the same campus geometry through a custom shader pipeline, lit at pixel-art resolution and then upscaled.</p>
-          </li>
-        </ul>
-      </div>
       <div class="group">
         <h3 class="gl r">Other sites</h3>
         <ul class="items">
@@ -784,10 +774,31 @@
         </ul>
       </div>
       <div class="group">
+        <h3 class="gl r">Games</h3>
+        <p class="gnote r">Experimenting with game development in my free time.</p>
+        <ul class="items">
+          <li class="item r" style="--i:1">
+            <a class="it" href="https://arjuns-adventure.vercel.app/" target="_blank" rel="noopener"><span class="itt">Arjun’s Adventure</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
+            <p class="itag">WebGL2 · Pixel Art</p>
+            <p class="idesc">A pixel-art game set across seven New York City districts, with a custom WebGL2 deferred renderer, A* pathfinding, and audio synthesized in the browser.</p>
+          </li>
+          <li class="item r" style="--i:2">
+            <a class="it" href="https://openwashu.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
+            <p class="itag">Three.js · Geospatial</p>
+            <p class="idesc">A 3D game on a 1:1 reconstruction of WashU’s Danforth Campus, generated from lidar and GIS data, with Jolt physics and navmesh pathfinding.</p>
+          </li>
+          <li class="item r" style="--i:3">
+            <a class="it" href="https://openwashu-pixel.vercel.app/" target="_blank" rel="noopener"><span class="itt">OpenWashU Pixel</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
+            <p class="itag">Three.js · GLSL</p>
+            <p class="idesc">An isometric version of OpenWashU that runs the same campus geometry through a custom shader pipeline, lit at pixel-art resolution and then upscaled.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="group">
         <h3 class="gl r">Hardware</h3>
         <ul class="items">
           <li class="item r" style="--i:1">
-            <span class="it"><span>16-Bit CPU Architecture</span></span>
+            <a class="it" href="/cpu16-schematic.png" target="_blank" rel="noopener"><span class="itt">16-Bit CPU Architecture</span><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
             <p class="itag">Computer Engineering</p>
             <p class="idesc">A two-year independent study building a <span style="white-space:nowrap">16-bit</span> CPU from scratch.</p>
           </li>
